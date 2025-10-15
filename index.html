@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sorting Visualizer — Bubble / Selection / Insertion / Merge</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Sorting Visualizer — Bubble • Selection • Insertion • Merge</h1>
+      <div style="font-size:13px;color:var(--muted)">Interactive demo • Copy this file and open in browser</div>
+    </header>
+
+    <div class="card controls">
+      <div class="row" style="align-items:flex-end">
+        <div style="min-width:220px">
+          <label for="algo">Algorithm</label>
+          <select id="algo">
+            <option value="bubble">Bubble Sort</option>
+            <option value="selection">Selection Sort</option>
+            <option value="insertion">Insertion Sort</option>
+            <option value="merge">Merge Sort</option>
+          </select>
+        </div>
+
+        <div style="width:220px">
+          <label for="size">Array size: <span id="sizeVal">40</span></label>
+          <input id="size" type="range" min="10" max="140" value="40">
+        </div>
+
+        <div style="width:220px">
+          <label for="speed">Speed (ms delay): <span id="speedVal">60</span></label>
+          <input id="speed" type="range" min="5" max="500" value="60">
+        </div>
+
+        <div style="margin-left:auto;display:flex;gap:8px">
+          <button id="generate">Generate Array</button>
+          <button id="start">Start</button>
+          <button id="stop" class="secondary">Stop</button>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:12px;justify-content:space-between">
+        <div class="legend">
+          <div><span class="swatch" style="background:var(--comp)"></span> Comparing</div>
+          <div><span class="swatch" style="background:var(--swap)"></span> Swapping</div>
+          <div><span class="swatch" style="background:var(--sorted)"></span> Sorted</div>
+        </div>
+        <div style="color:var(--muted);font-size:13px">Tip: change array size & speed then press Start</div>
+      </div>
+    </div>
+
+    <div id="visual" class="visual-area card" aria-live="polite"></div>
+
+    <footer>Algorithms implemented with step-by-step animations. Merge sort visualizes the merge phase.</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
